@@ -587,8 +587,8 @@
 .pc-desc::after { content: '\201D'; position: absolute; right: 14px; top: 0; font: 800 3.5rem/1.1 Georgia, serif; color: var(--accent, #DC143C); }
 #screen-projects .project-card__description { margin: 0; padding: 0 18px 0 0; max-width: none; background: none; color: var(--text-primary, #333); text-align: left; font-size: .9rem; line-height: 1.6; }
 .project-card__info > .pc-tools, .project-card__info > .project-role { grid-row: 3; }
-#screen-projects .pc-tools { grid-column: 2; margin-right: 38%; padding: 14px; }
-#screen-projects .project-role { grid-column: 2; justify-self: end; width: calc(38% - 10px); margin: 0; flex-direction: column; gap: 8px; padding: 12px; text-align: center; }
+#screen-projects .pc-tools { grid-column: 2; margin-right: calc(38% + 6px); padding: 14px; }
+#screen-projects .project-role { grid-column: 2; justify-self: end; align-self: stretch; width: calc(38% - 6px); max-width: none; margin: 0; flex-direction: column; gap: 8px; padding: 12px; text-align: center; }
 .pc-tools__label { display: block; margin-bottom: 10px; font-size: .62rem; font-weight: 700; letter-spacing: 3px; color: var(--color-text-muted, #777); }
 #screen-projects .tech-stack-compact, #screen-projects .tech-stack-expanded { margin: 0; max-width: none; }
 #screen-projects .tech-stack-compact { justify-content: flex-start; align-items: center; flex-wrap: wrap; }
@@ -609,7 +609,7 @@
     #screen-projects .project-card__frame { grid-template-columns: minmax(0, 1fr); }
     #screen-projects .project-card__frame .pc-box, #screen-projects .project-card__link { grid-column: 1; grid-row: auto; }
     #screen-projects .pc-tools { margin: 0; }
-    #screen-projects .project-role { width: 100%; justify-self: stretch; }
+    #screen-projects .project-role { width: 100%; max-width: none; justify-self: stretch; }
     .pc-window { min-height: 230px; }
 }
 @media (max-width: 768px) {
