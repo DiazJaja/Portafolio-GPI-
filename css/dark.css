@@ -1,0 +1,92 @@
+/* ============================================
+   MODO OSCURO — "Medianoche carmesí"
+   Fondo tinta azulada (menos fatiga que el negro puro),
+   superficies elevadas y carmesí suavizado para que el
+   CV y los proyectos sigan llamando la atención.
+   Se activa con data-theme="dark" (botón, Monika o voz).
+   ============================================ */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-primary: #E8405F;
+    --color-primary-dark: #C92E4B;
+    --color-primary-light: #FF6A84;
+
+    --color-bg: #0E1117;
+    --color-bg-alt: #141922;
+    --color-surface: #1A2030;
+    --color-surface-hover: #222B3F;
+
+    --color-text: #E8EAF0;
+    --color-text-muted: #9AA3B5;
+    --color-text-dim: #7C8598;
+    --color-border: rgba(232, 64, 95, 0.32);
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.55);
+    --shadow-glow: 0 0 22px rgba(232, 64, 95, 0.35);
+
+    /* variables propias de projects.css */
+    --accent: #E8405F;
+    --text-primary: #E8EAF0;
+    --card-bg: #1A2030;
+    --bg-secondary: #141922;
+}
+
+body, .main-nav, .profile-card, .project-card__frame, .nexo__card, .cv-box, .ct-box {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Navegación */
+[data-theme="dark"] .main-nav { background: rgba(14, 17, 23, 0.82); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05); }
+[data-theme="dark"] .aira-nav-btn,
+[data-theme="dark"] .theme-toggle { background: var(--color-surface); }
+
+/* Proyectos */
+[data-theme="dark"] .project-card__image { background: linear-gradient(135deg, #1A2030 0%, #141922 100%); border-color: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .tech-tags-all { background: var(--bg-secondary); border-color: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .role-value span { color: var(--color-text-muted); }
+[data-theme="dark"] .carousel__btn { background: var(--card-bg); border-color: rgba(255, 255, 255, 0.12); color: var(--color-text-muted); }
+[data-theme="dark"] .carousel__btn:hover { border-color: var(--accent); color: var(--accent); }
+[data-theme="dark"] .indicator { background: #3A4358; }
+[data-theme="dark"] .indicator.active { background: var(--accent); }
+[data-theme="dark"] .project-card__frame { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); }
+
+/* Chat de Monika */
+[data-theme="dark"] .aira-overlay { background-color: rgba(4, 6, 10, 0.72); }
+[data-theme="dark"] .aira-chat-container { background-color: var(--color-surface); }
+[data-theme="dark"] .aira-chat-messages { background: var(--color-bg-alt); }
+[data-theme="dark"] .aira-message.aira .aira-bubble { background: #222B3F; color: var(--color-text); }
+[data-theme="dark"] .aira-chat-input-area { background: var(--color-surface); border-top-color: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .aira-chat-input { background: var(--color-bg-alt); border-color: rgba(255, 255, 255, 0.12); color: var(--color-text); }
+[data-theme="dark"] .aira-chat-input::placeholder { color: var(--color-text-dim); }
+[data-theme="dark"] .message-time { color: var(--color-text-dim); }
+
+/* Formularios (Nexo) */
+[data-theme="dark"] input, [data-theme="dark"] textarea { color: var(--color-text); }
+[data-theme="dark"] input::placeholder, [data-theme="dark"] textarea::placeholder { color: var(--color-text-dim); }
+
+/* Scroll discreto */
+[data-theme="dark"] * { scrollbar-color: #3A4358 transparent; }
+
+/* Botón de tema (inyectado por theme.js) */
+.theme-toggle {
+    position: relative; width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+    background: #ffffff; color: var(--color-primary); font-size: 20px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    margin-left: auto; margin-right: 12px;
+    box-shadow: var(--shadow-sm); transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.theme-toggle:hover { transform: scale(1.1) rotate(15deg); box-shadow: var(--shadow-glow); }
+[data-theme="dark"] .theme-toggle { color: var(--color-primary); }
+.theme-toggle.lang-toggle { margin-left: 0; font-size: 14px; font-weight: 700; font-family: inherit; }
+.theme-toggle.lang-toggle:hover { transform: scale(1.1); }
+
+@media (max-width: 768px) {
+    .theme-toggle { width: 40px; height: 40px; margin-right: 8px; }
+}
+
+/* El botón de Monika usa la misma sombra que tema e idioma */
+.main-nav .aira-nav-btn { box-shadow: var(--shadow-sm); }
+.main-nav .aira-nav-btn:hover { box-shadow: var(--shadow-glow); }

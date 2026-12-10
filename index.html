@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan Carlos Díaz Quintanilla | Front-End Developer</title>
+
+    <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/nexo.css">
+    <link rel="stylesheet" href="css/dominio.css">
+    <link rel="stylesheet" href="css/certs.css">
+    <link rel="stylesheet" href="css/dark.css">
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+
+    <!-- ==================== MONIKA CHAT MODAL ==================== -->
+    <div class="aira-overlay" id="airaOverlay" onclick="closeAira(event)">
+        <div class="aira-chat-container" onclick="event.stopPropagation()">
+
+            <!-- Header del chat -->
+            <div class="aira-chat-header">
+                <div class="aira-chat-avatar">
+                    <img src="assets/images/aira.jpeg" alt="Monika" onerror="this.style.display='none'; this.parentElement.innerHTML='🤖';">
+                </div>
+                <div class="aira-chat-info">
+                    <h4>Monika</h4>
+                    <span class="aira-status-text" id="aira-status-text" data-i18n="aira.online">En línea</span>
+                </div>
+            </div>
+
+            <!-- Área de mensajes -->
+            <div class="aira-chat-messages" id="aira-chat-messages"></div>
+
+            <!-- Indicador de escritura -->
+            <div class="aira-typing-indicator" id="aira-typing" style="display: none;">
+                <span></span><span></span><span></span>
+            </div>
+
+            <!-- Área de input -->
+            <div class="aira-chat-input-area">
+                <div class="aira-input-wrapper" id="aira-text-wrapper">
+                    <input type="text" 
+                           class="aira-chat-input" 
+                           id="aira-chat-input" 
+                           placeholder="Escribe tu mensaje..." data-i18n-placeholder="aira.placeholder" 
+                           onkeypress="handleChatKeypress(event)">
+                    <button class="aira-send-btn" onclick="sendChatMessage()" title="Enviar mensaje" aria-label="Enviar mensaje" data-i18n-title="nexo.form.enviar" data-i18n-aria="nexo.form.enviar">
+                        <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" stroke-width="1.5"/>
+                            <path d="M12 8l4 4-4 4M8 12h8" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PANTALLA 1: INICIO -->
+    <section id="screen-home" class="screen screen--active">
+        <div class="home__content" role="button" tabindex="0" aria-label="Toca para continuar" data-i18n-aria="a11y.continuar">
+            <div class="home__logo-container">
+                <img src="assets/images/icon.jpeg" alt="Logo Juan Carlos Díaz" data-i18n-alt="a11y.logo" class="home__logo">
+            </div>
+            <h1 class="home__name">Juan Carlos Díaz Quintanilla</h1>
+            <p class="home__role" data-i18n="home.programador">Programador front end</p>
+            <p class="home__hint" data-i18n="home.tocaPantalla">Toca la pantalla</p>
+        </div>
+    </section>
+
+    <!-- PANTALLA 2: TRANSICIÓN -->
+    <section id="screen-transition" class="screen screen--hidden" aria-hidden="true">
+        <div class="transition__content">
+            <blockquote class="transition__quote">
+                <p data-i18n="transition.frase">El front-end no es estética. Es control.<br>Y yo controlo la experiencia.</p>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- PANTALLA 3: SOBRE MÍ -->
+    <section id="screen-about" class="screen screen--hidden" aria-hidden="true">
+        <nav class="main-nav" role="navigation" aria-label="Navegación principal" data-i18n-aria="a11y.navegacion">
+            <ul class="nav__links">
+                <li><a href="#screen-home" class="nav__link" data-i18n="nav.inicio">INICIO</a></li>
+                <li><a href="#screen-about" class="nav__link nav__link--active" data-i18n="nav.sobreMi">SOBRE MÍ</a></li>
+                <li><a href="#screen-projects" class="nav__link" data-i18n="nav.proyectos">PROYECTOS</a></li>
+                <li><a href="#screen-certs" class="nav__link" data-i18n="nav.certs">CERTIFICACIONES</a></li>
+                <li><a href="#screen-nexo" class="nav__link" data-i18n="nav.nexo">CONTACTO</a></li>
+            </ul>
+
+            <button class="aira-nav-btn" onclick="openAira()" aria-label="Abrir Monika asistente virtual" data-i18n-aria="a11y.abrirAira">
+                <img src="assets/images/aira.jpeg" alt="Monika" class="aira-nav-btn__icon">
+                <span class="aira-nav-btn__pulse"></span>
+            </button>
+        </nav>
+
+        <main class="about__main">
+            <div class="about__wrapper" id="about-wrapper">
+
+                <article class="profile-card" id="profile-trigger" role="button" tabindex="0"
+                         aria-expanded="false" aria-controls="about-modal">
+                    <span class="bento__eyebrow bento__eyebrow--muted" data-i18n="about.perfil">PERFIL</span>
+                    <div class="profile-card__avatar">
+                        <img src="assets/images/icon.jpeg" alt="Foto de Juan Carlos Díaz" data-i18n-alt="a11y.foto">
+                    </div>
+                    <h2 class="profile-card__name">Juan Carlos Díaz<br>Quintanilla</h2>
+                </article>
+
+                <div class="about__info" id="about-modal" role="region" aria-labelledby="about-title" aria-hidden="true">
+                    <div class="about__info-inner">
+                        <div class="bento-box bento-box--head">
+                            <div class="bento-head__title">
+                                <span class="bento__eyebrow" data-i18n="about.eyebrow">CONÓCEME</span>
+                                <h3 id="about-title" data-i18n="modal.titulo">SOBRE MÍ</h3>
+                                <hr class="modal__header-line">
+                            </div>
+                        </div>
+
+                        <div class="bento-box bento-box--text">
+                            <p class="modal__body" data-i18n="modal.texto">
+                                Desarrollador front-end enfocado en crear interfaces web modernas,
+                                intuitivas y funcionales. Transformo ideas en experiencias claras,
+                                responsivas y eficientes, cuidando el diseño, la usabilidad y el
+                                rendimiento, mientras continúo aprendiendo y perfeccionando mis habilidades.
+                            </p>
+                        </div>
+
+                        <div class="about__row">
+                            <div class="bento-box bento-box--tools">
+                                <span class="bento__eyebrow bento__eyebrow--muted" data-i18n="about.herramientas">HERRAMIENTAS DOMINADAS</span>
+                                <ul class="bento-tools">
+                                    <li class="bento-tool" title="HTML"><img src="assets/icons/html.svg" alt="HTML" width="56" height="56" loading="lazy"></li>
+                                    <li class="bento-tool" title="CSS"><img src="assets/icons/css.svg" alt="CSS" width="56" height="56" loading="lazy"></li>
+                                    <li class="bento-tool" title="JavaScript"><img src="assets/icons/javascript.svg" alt="JavaScript" width="56" height="56" loading="lazy"></li>
+                                    <li class="bento-tool" title="Vue.js"><img src="assets/icons/vue.svg" alt="Vue.js" width="56" height="56" loading="lazy"></li>
+                                    <li class="bento-tool" title="React.js"><img src="assets/icons/react.svg" alt="React.js" width="56" height="56" loading="lazy"></li>
+                                    <li class="bento-tool" title="Bootstrap"><img src="assets/icons/bootstrap.svg" alt="Bootstrap" width="56" height="56" loading="lazy"></li>
+                                    <li class="bento-tool" title="Laravel"><img src="assets/icons/laravel.svg" alt="Laravel" width="56" height="56" loading="lazy"></li>
+                                    <li class="bento-tool" title="Node.js"><img src="assets/icons/node.svg" alt="Node.js" width="56" height="56" loading="lazy"></li>
+                                </ul>
+                            </div>
+                            <div class="bento-box bento-box--role">
+                                <span class="bento-role__circle" aria-hidden="true"><img src="assets/images/icon.jpeg" alt=""></span>
+                                <span class="bento__eyebrow bento__eyebrow--muted" data-i18n="about.rol">ROL</span>
+                                <strong data-i18n="about.rolValor">FRONT END</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="about__cta" id="about-cta" type="button"
+                        aria-expanded="false" aria-controls="about-modal" data-i18n="about.botonCTA">¿Quieres conocerme?</button>
+
+            </div>
+        </main>
+
+        <button class="footer-float-btn" aria-label="Abrir footer de contacto" data-i18n-aria="a11y.abrirFooter">
+            <i class="bi bi-chevron-up"></i>
+        </button>
+
+        <footer class="main-footer">
+            <div class="footer__bar">
+                <div class="footer__brand">
+                    <img src="assets/images/aira.jpeg" alt="" class="footer__logo">
+                    <span data-i18n="footer.contactame">Puedes contactarme</span>
+                </div>
+                <div class="footer__links">
+                    <a href="https://github.com/DiazJaja" target="_blank" rel="noopener" class="footer__link">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com/in/juan-carlos-díaz-quintanilla-5609b73a9/" target="_blank" rel="noopener" class="footer__link">
+                        <i class="bi bi-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="mailto:MachiNoNezumi2026@gmail.com" class="footer__link">
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>Email</span>
+                    </a>
+                </div>
+            </div>
+            <hr class="footer__divider">
+            <p class="footer__copy" data-i18n="footer.derechos">Derechos reservados a Juan Carlos Díaz Quintanilla</p>
+        </footer>
+    </section>
+
+    <!-- PANTALLA 4: PROYECTOS -->
+    <section id="screen-projects" class="screen screen--hidden" aria-hidden="true">
+        <nav class="main-nav" role="navigation" aria-label="Navegación principal" data-i18n-aria="a11y.navegacion">
+            <ul class="nav__links">
+                <li><a href="#screen-home" class="nav__link" data-i18n="nav.inicio">INICIO</a></li>
+                <li><a href="#screen-about" class="nav__link" data-i18n="nav.sobreMi">SOBRE MÍ</a></li>
+                <li><a href="#screen-projects" class="nav__link nav__link--active" data-i18n="nav.proyectos">PROYECTOS</a></li>
+                <li><a href="#screen-certs" class="nav__link" data-i18n="nav.certs">CERTIFICACIONES</a></li>
+                <li><a href="#screen-nexo" class="nav__link" data-i18n="nav.nexo">CONTACTO</a></li>
+            </ul>
+
+            <button class="aira-nav-btn" onclick="openAira()" aria-label="Abrir Monika asistente virtual" data-i18n-aria="a11y.abrirAira">
+                <img src="assets/images/aira.jpeg" alt="Monika" class="aira-nav-btn__icon">
+                <span class="aira-nav-btn__pulse"></span>
+            </button>
+        </nav>
+
+        <main class="projects__main">
+            <div class="projects__wrapper">
+                <div class="projects__carousel">
+                    <button class="carousel__btn carousel__btn--prev" onclick="moveCarousel(-1)" aria-label="Anterior" data-i18n-aria="a11y.anterior">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+
+                    <div class="carousel__track-container">
+                        <div class="carousel__track" id="carouselTrack">
+
+                            <article class="project-card active" data-index="0">
+    <div class="project-card__frame">
+        <div class="pc-media pc-box">
+        <div class="pc-media__top">
+            <span class="pc-count"><span data-i18n="projects.contador">PROYECTO</span> <b>01</b> / 03</span>
+            <span class="pc-dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i></span>
+        </div>
+        <div class="pc-window">
+        <div class="pc-window__bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+        <div class="project-card__image-wrapper">
+            <img src="assets/images/Calculadora.png" alt="Calculadora" data-i18n-alt="projects.p1.nombre" class="project-card__img">
+        </div>
+        </div>
+        </div>
+        <div class="project-card__info">
+            <div class="pc-title pc-box" data-num="01">
+                <span class="pc-eyebrow" data-i18n="projects.destacado">PROYECTO DESTACADO</span>
+                <h3 class="project-card__name" data-i18n="projects.p1.nombre">Calculadora de Sueldos</h3>
+            </div>
+            <div class="pc-desc pc-box"><p class="project-card__description" data-i18n="projects.p1.descripcion">
+                Aplicación web para el cálculo de salarios líquidos con descuentos de ISSS, AFP, Renta Imponible e ISR.
+            </p></div>
+            <div class="pc-tools pc-box">
+            <span class="pc-tools__label" data-i18n="projects.herramientas">HERRAMIENTAS</span>
+            <div class="tech-stack-compact" data-project="0" id="techCompact-0">
+                <div class="tech-tags-visible">
+                    <span class="tech-tag tech-icon" title="JavaScript"><img src="assets/icons/javascript.svg" alt="JavaScript" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Hostinger"><img src="assets/icons/hostinger.svg" alt="Hostinger" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Laravel"><img src="assets/icons/laravel.svg" alt="Laravel" width="48" height="48" loading="lazy"></span>
+                </div>
+                <button class="tech-expand-btn" aria-label="Ver todas las herramientas" data-i18n-aria="a11y.verTech" onclick="toggleTechExpand(0)">
+                    <i class="bi bi-three-dots"></i>
+                </button>
+            </div>
+            <div class="tech-stack-expanded" id="techExpanded-0">
+                <div class="tech-tags-all" style="--cols:3">
+                    <span class="tech-tag tech-icon" title="JavaScript"><img src="assets/icons/javascript.svg" alt="JavaScript" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Hostinger"><img src="assets/icons/hostinger.svg" alt="Hostinger" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Laravel"><img src="assets/icons/laravel.svg" alt="Laravel" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Bootstrap"><img src="assets/icons/bootstrap.svg" alt="Bootstrap" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="VS Code"><img src="assets/icons/vscode.svg" alt="VS Code" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="CSS"><img src="assets/icons/css.svg" alt="CSS" width="48" height="48" loading="lazy"></span>
+                </div>
+                <button class="tech-collapse-btn" aria-label="Ocultar herramientas" data-i18n-aria="a11y.ocultarTech" onclick="toggleTechExpand(0)">
+                    <i class="bi bi-chevron-up"></i>
+                </button>
+            </div>
+            </div>
+            <div class="project-role pc-box">
+                <div class="role-circle"><img src="assets/images/aira.jpeg" alt="Rol" data-i18n-alt="a11y.rol"></div>
+                <div class="role-label" data-i18n="projects.rolLabel">ROL DESEMPEÑADO:</div>
+                <div class="role-value">
+                    <span data-i18n="projects.p1.rol">FULL STACK</span>
+                    <div class="role-line"></div>
+                </div>
+            </div>
+            <a href="https://github.com/DiazJaja/CalculadoraDeSueldos" class="project-card__link" target="_blank" rel="noopener">
+                <i class="bi bi-github"></i>
+                <span data-i18n="projects.verGithub">Ver en GitHub</span>
+            
+            </a>
+        </div>
+    </div>
+</article>
+
+                            <article class="project-card" data-index="1">
+    <div class="project-card__frame">
+        <div class="pc-media pc-box">
+        <div class="pc-media__top">
+            <span class="pc-count"><span data-i18n="projects.contador">PROYECTO</span> <b>02</b> / 03</span>
+            <span class="pc-dots" aria-hidden="true"><i class=""></i><i class="on"></i><i class=""></i></span>
+        </div>
+        <div class="pc-window">
+        <div class="pc-window__bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+        <div class="project-card__image-wrapper">
+            <video 
+                src="assets/vidio/Fine.mp4" 
+                class="project-card__video" 
+                autoplay 
+                muted 
+                loop 
+                playsinline>
+            </video>
+        </div>
+        </div>
+        </div>
+        <div class="project-card__info">
+            <div class="pc-title pc-box" data-num="02">
+                <span class="pc-eyebrow" data-i18n="projects.destacado">PROYECTO DESTACADO</span>
+                <h3 class="project-card__name" data-i18n="projects.p2.nombre">FINECONIA</h3>
+            </div>
+            <div class="pc-desc pc-box"><p class="project-card__description" data-i18n="projects.p2.descripcion">
+                Plataforma de gestión financiera personal con seguimiento de gastos, presupuestos y análisis de hábitos de consumo.
+            </p></div>
+            <div class="pc-tools pc-box">
+            <span class="pc-tools__label" data-i18n="projects.herramientas">HERRAMIENTAS</span>
+            <div class="tech-stack-compact" data-project="1" id="techCompact-1">
+                <div class="tech-tags-visible">
+                    <span class="tech-tag tech-icon" title="JavaScript"><img src="assets/icons/javascript.svg" alt="JavaScript" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Hostinger"><img src="assets/icons/hostinger.svg" alt="Hostinger" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="VS Code"><img src="assets/icons/vscode.svg" alt="VS Code" width="48" height="48" loading="lazy"></span>
+                </div>
+                <button class="tech-expand-btn" aria-label="Ver todas las herramientas" data-i18n-aria="a11y.verTech" onclick="toggleTechExpand(1)">
+                    <i class="bi bi-three-dots"></i>
+                </button>
+            </div>
+            <div class="tech-stack-expanded" id="techExpanded-1">
+                <div class="tech-tags-all" style="--cols:4">
+                    <span class="tech-tag tech-icon" title="JavaScript"><img src="assets/icons/javascript.svg" alt="JavaScript" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Hostinger"><img src="assets/icons/hostinger.svg" alt="Hostinger" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="VS Code"><img src="assets/icons/vscode.svg" alt="VS Code" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Laravel"><img src="assets/icons/laravel.svg" alt="Laravel" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="HTML"><img src="assets/icons/html.svg" alt="HTML" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="CSS"><img src="assets/icons/css.svg" alt="CSS" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="PHP"><img src="assets/icons/php.svg" alt="PHP" width="48" height="48" loading="lazy"></span>
+                </div>
+                <button class="tech-collapse-btn" aria-label="Ocultar herramientas" data-i18n-aria="a11y.ocultarTech" onclick="toggleTechExpand(1)">
+                    <i class="bi bi-chevron-up"></i>
+                </button>
+            </div>
+            </div>
+            <div class="project-role pc-box">
+                <div class="role-circle"><img src="assets/images/aira.jpeg" alt="Rol" data-i18n-alt="a11y.rol"></div>
+                <div class="role-label" data-i18n="projects.rolLabel">ROL DESEMPEÑADO:</div>
+                <div class="role-value">
+                    <span data-i18n="projects.p2.rol">FRONT END</span>
+                    <div class="role-line"></div>
+                </div>
+            </div>
+            <a href="https://github.com/XENITHCODE2025/Fineconia.git" class="project-card__link" target="_blank" rel="noopener">
+                <i class="bi bi-github"></i>
+                <span data-i18n="projects.verGithub">Ver en GitHub</span>
+            
+            </a>
+        </div>
+    </div>
+</article>
+
+                            <article class="project-card" data-index="2">
+    <div class="project-card__frame">
+        <div class="pc-media pc-box">
+        <div class="pc-media__top">
+            <span class="pc-count"><span data-i18n="projects.contador">PROYECTO</span> <b>03</b> / 03</span>
+            <span class="pc-dots" aria-hidden="true"><i class=""></i><i class=""></i><i class="on"></i></span>
+        </div>
+        <div class="pc-window">
+        <div class="pc-window__bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+        <div class="project-card__image-wrapper">
+            <img src="assets/images/Auto.png" alt="Red Social" data-i18n-alt="projects.p3.nombre" class="project-card__img">
+        </div>
+        </div>
+        </div>
+        <div class="project-card__info">
+            <div class="pc-title pc-box" data-num="03">
+                <span class="pc-eyebrow" data-i18n="projects.destacado">PROYECTO DESTACADO</span>
+                <h3 class="project-card__name" data-i18n="projects.p3.nombre">RED SOCIAL</h3>
+            </div>
+            <div class="pc-desc pc-box"><p class="project-card__description" data-i18n="projects.p3.descripcion">
+                Plataforma de comercio electrónico completa enfocada en la venta y compra de autos con geolocalización exacta.
+            </p></div>
+            <div class="pc-tools pc-box">
+            <span class="pc-tools__label" data-i18n="projects.herramientas">HERRAMIENTAS</span>
+            <div class="tech-stack-compact" data-project="2" id="techCompact-2">
+                <div class="tech-tags-visible">
+                    <span class="tech-tag tech-icon" title="Bootstrap"><img src="assets/icons/bootstrap.svg" alt="Bootstrap" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="MongoDB"><img src="assets/icons/mongodb.svg" alt="MongoDB" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Express"><img src="assets/icons/express.svg" alt="Express" width="48" height="48" loading="lazy"></span>
+                </div>
+                <button class="tech-expand-btn" aria-label="Ver todas las herramientas" data-i18n-aria="a11y.verTech" onclick="toggleTechExpand(2)">
+                    <i class="bi bi-three-dots"></i>
+                </button>
+            </div>
+            <div class="tech-stack-expanded" id="techExpanded-2">
+                <div class="tech-tags-all" style="--cols:3">
+                    <span class="tech-tag tech-icon" title="Bootstrap"><img src="assets/icons/bootstrap.svg" alt="Bootstrap" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="MongoDB"><img src="assets/icons/mongodb.svg" alt="MongoDB" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Express"><img src="assets/icons/express.svg" alt="Express" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Node.js"><img src="assets/icons/node.svg" alt="Node.js" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="jQuery"><img src="assets/icons/jquery.svg" alt="jQuery" width="48" height="48" loading="lazy"></span>
+                    <span class="tech-tag tech-icon" title="Socket.io"><img src="assets/icons/socketio.svg" alt="Socket.io" width="48" height="48" loading="lazy"></span>
+                </div>
+                <button class="tech-collapse-btn" aria-label="Ocultar herramientas" data-i18n-aria="a11y.ocultarTech" onclick="toggleTechExpand(2)">
+                    <i class="bi bi-chevron-up"></i>
+                </button>
+            </div>
+            </div>
+            <div class="project-role pc-box">
+                <div class="role-circle"><img src="assets/images/aira.jpeg" alt="Rol" data-i18n-alt="a11y.rol"></div>
+                <div class="role-label" data-i18n="projects.rolLabel">ROL DESEMPEÑADO:</div>
+                <div class="role-value">
+                    <span data-i18n="projects.p3.rol">FULL STACK</span>
+                    <div class="role-line"></div>
+                </div>
+            </div>
+            <a href="https://github.com/DiazJaja/RedSocial.git" class="project-card__link" target="_blank" rel="noopener">
+                <i class="bi bi-github"></i>
+                <span data-i18n="projects.verGithub">Ver en GitHub</span>
+            
+            </a>
+        </div>
+    </div>
+</article>
+
+                        </div>
+                    </div>
+
+                    <button class="carousel__btn carousel__btn--next" onclick="moveCarousel(1)" aria-label="Siguiente" data-i18n-aria="a11y.siguiente">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="carousel__indicators" id="carouselIndicators">
+                    <span class="indicator active" onclick="goToSlide(0)"></span>
+                    <span class="indicator" onclick="goToSlide(1)"></span>
+                    <span class="indicator" onclick="goToSlide(2)"></span>
+                </div>
+            </div>
+        </main>
+
+        <button class="footer-float-btn" aria-label="Abrir footer de contacto" data-i18n-aria="a11y.abrirFooter">
+            <i class="bi bi-chevron-up"></i>
+        </button>
+
+        <footer class="main-footer">
+            <div class="footer__bar">
+                <div class="footer__brand">
+                    <img src="assets/images/aira.jpeg" alt="" class="footer__logo">
+                    <span data-i18n="footer.contactame">Puedes contactarme</span>
+                </div>
+                <div class="footer__links">
+                    <a href="https://github.com/DiazJaja" target="_blank" rel="noopener" class="footer__link">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com/in/juan-carlos-díaz-quintanilla-5609b73a9/" target="_blank" rel="noopener" class="footer__link">
+                        <i class="bi bi-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="mailto:MachiNoNezumi2026@gmail.com" class="footer__link">
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>Email</span>
+                    </a>
+                </div>
+            </div>
+            <hr class="footer__divider">
+            <p class="footer__copy" data-i18n="footer.derechos">Derechos reservados a Juan Carlos Díaz Quintanilla</p>
+        </footer>
+    </section>
+
+    <section id="screen-certs" class="screen screen--hidden" aria-hidden="true">
+        <nav class="main-nav" role="navigation" aria-label="Navegación principal" data-i18n-aria="a11y.navegacion">
+            <ul class="nav__links">
+                <li><a href="#screen-home" class="nav__link" data-i18n="nav.inicio">INICIO</a></li>
+                <li><a href="#screen-about" class="nav__link" data-i18n="nav.sobreMi">SOBRE MÍ</a></li>
+                <li><a href="#screen-projects" class="nav__link" data-i18n="nav.proyectos">PROYECTOS</a></li>
+                <li><a href="#screen-certs" class="nav__link nav__link--active" data-i18n="nav.certs">CERTIFICACIONES</a></li>
+                <li><a href="#screen-nexo" class="nav__link" data-i18n="nav.nexo">CONTACTO</a></li>
+            </ul>
+
+            <button class="aira-nav-btn" onclick="openAira()" aria-label="Abrir Monika asistente virtual" data-i18n-aria="a11y.abrirAira">
+                <img src="assets/images/aira.jpeg" alt="Monika" class="aira-nav-btn__icon">
+                <span class="aira-nav-btn__pulse"></span>
+            </button>
+        </nav>
+        <main class="cv-main">
+            <div class="cv-grid">
+                <div class="cv-box cv-view">
+                    <span class="cv-pill"><span data-i18n="certs.label">CERTIFICADO</span> <b id="cv-num">01</b> / 04</span>
+                    <div class="cv-frame">
+                        <img id="cv-img" src="assets/certificados/zabbix.jpg" alt="">
+                    </div>
+                </div>
+                <div class="cv-side">
+                    <div class="cv-box cv-head">
+                        <small data-i18n="certs.destacado">CERTIFICADO DESTACADO</small>
+                        <h2 id="cv-title" data-i18n="c1.t">SEGURIDAD INFORMÁTICA</h2>
+                    </div>
+                    <p class="cv-box cv-desc" id="cv-desc" data-i18n="c1.d">Taller práctico de monitoreo con Zabbix 7.0 en Ubuntu Server, Debian como agente y Kali Linux como atacante.</p>
+                    <div class="cv-box cv-list">
+                        <small data-i18n="certs.mis">MIS CERTIFICADOS</small>
+                        <button type="button" class="cv-thumb" data-i="1" data-slug="zabbix" data-org="UGB · 2026" aria-pressed="true">
+                            <img src="assets/certificados/zabbix.jpg" alt=""><span data-i18n="c1.n">Seguridad</span>
+                        </button>
+                        <button type="button" class="cv-thumb" data-i="2" data-slug="rios" data-org="UGB · 2026" aria-pressed="false">
+                            <img src="assets/certificados/rios.jpg" alt=""><span data-i18n="c2.n">Ríos con vida</span>
+                        </button>
+                        <button type="button" class="cv-thumb" data-i="3" data-slug="hackathon" data-org="ITC · 2026" aria-pressed="false">
+                            <img src="assets/certificados/hackathon.jpg" alt=""><span data-i18n="c3.n">Hackathon</span>
+                        </button>
+                        <button type="button" class="cv-thumb" data-i="4" data-slug="canva" data-org="Canva · 2026" aria-pressed="false">
+                            <img src="assets/certificados/canva.jpg" alt=""><span data-i18n="c4.n">Canva</span>
+                        </button>
+                    </div>
+                    <div class="cv-box cv-hours">
+                        <small data-i18n="certs.duracion">DURACIÓN</small>
+                        <strong id="cv-hours" data-i18n="c1.h">6 HORAS</strong>
+                        <small id="cv-org">UGB · 2026</small>
+                    </div>
+                </div>
+                <a class="cv-btn" id="cv-pdf" href="assets/certificados/zabbix.pdf" target="_blank" rel="noopener" data-i18n="certs.ver">Ver certificado en PDF</a>
+            </div>
+        </main>
+        <button class="footer-float-btn" aria-label="Abrir footer de contacto" data-i18n-aria="a11y.abrirFooter">
+            <i class="bi bi-chevron-up"></i>
+        </button>
+
+        <footer class="main-footer">
+            <div class="footer__bar">
+                <div class="footer__brand">
+                    <img src="assets/images/aira.jpeg" alt="" class="footer__logo">
+                    <span data-i18n="footer.contactame">Puedes contactarme</span>
+                </div>
+                <div class="footer__links">
+                    <a href="https://github.com/DiazJaja" target="_blank" rel="noopener" class="footer__link">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com/in/juan-carlos-díaz-quintanilla-5609b73a9/" target="_blank" rel="noopener" class="footer__link">
+                        <i class="bi bi-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="mailto:MachiNoNezumi2026@gmail.com" class="footer__link">
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>Email</span>
+                    </a>
+                </div>
+            </div>
+            <hr class="footer__divider">
+            <p class="footer__copy" data-i18n="footer.derechos">Derechos reservados a Juan Carlos Díaz Quintanilla</p>
+        </footer>
+    </section>
+
+    <!-- ==================== PANTALLA 5: NEXO ==================== -->
+    <section id="screen-nexo" class="screen screen--hidden" aria-hidden="true">
+        <nav class="main-nav" role="navigation" aria-label="Navegación principal" data-i18n-aria="a11y.navegacion">
+            <ul class="nav__links">
+                <li><a href="#screen-home" class="nav__link" data-i18n="nav.inicio">INICIO</a></li>
+                <li><a href="#screen-about" class="nav__link" data-i18n="nav.sobreMi">SOBRE MÍ</a></li>
+                <li><a href="#screen-projects" class="nav__link" data-i18n="nav.proyectos">PROYECTOS</a></li>
+                <li><a href="#screen-certs" class="nav__link" data-i18n="nav.certs">CERTIFICACIONES</a></li>
+                <li><a href="#screen-nexo" class="nav__link nav__link--active" data-i18n="nav.nexo">CONTACTO</a></li>
+            </ul>
+
+            <button class="aira-nav-btn" onclick="openAira()" aria-label="Abrir Monika asistente virtual" data-i18n-aria="a11y.abrirAira">
+                <img src="assets/images/aira.jpeg" alt="Monika" class="aira-nav-btn__icon">
+                <span class="aira-nav-btn__pulse"></span>
+            </button>
+        </nav>
+
+        <main class="nexo__main">
+            <div class="ct-wrap">
+                <div class="ct-box nexo__hero">
+                    <div class="ct-hero__title">
+                        <small data-i18n="contact.eyebrow">CONTACTO</small>
+                        <h2 data-i18n="nexo.form.titulo">Escríbeme</h2>
+                    </div>
+                    <p class="ct-hero__sub" data-i18n="nexo.hero.sub">¿Tienes un proyecto, una idea o solo quieres saludar? Envíame un mensaje y te responderé.</p>
+                </div>
+
+                <div class="ct-grid">
+                    <div class="ct-box nexo__card nexo__card--form">
+                        <form id="contact-form" action="https://formspree.io/f/xnjrwjzj" method="POST">
+                            <div class="nexo__form-row">
+                                <div class="nexo__form-group">
+                                    <label for="nexo-nombre" data-i18n="nexo.form.nombre">Nombre *</label>
+                                    <input type="text" id="nexo-nombre" name="nombre" placeholder="Tu nombre" data-i18n-placeholder="nexo.form.placeholder.nombre" required>
+                                </div>
+                                <div class="nexo__form-group">
+                                    <label for="nexo-email" data-i18n="nexo.form.email">Email *</label>
+                                    <input type="email" id="nexo-email" name="email" placeholder="tu@email.com" data-i18n-placeholder="nexo.form.placeholder.email" required>
+                                </div>
+                            </div>
+
+                            <div class="nexo__form-group">
+                                <label for="nexo-asunto" data-i18n="nexo.form.asunto">Asunto</label>
+                                <input type="text" id="nexo-asunto" name="asunto" placeholder="¿De qué se trata?" data-i18n-placeholder="nexo.form.placeholder.asunto">
+                            </div>
+
+                            <div class="nexo__form-group">
+                                <label for="nexo-mensaje" data-i18n="nexo.form.mensaje">Mensaje *</label>
+                                <textarea id="nexo-mensaje" name="mensaje" placeholder="Cuéntame sobre tu proyecto, idea o lo que necesites..." data-i18n-placeholder="nexo.form.placeholder.mensaje" required></textarea>
+                            </div>
+                        </form>
+                        <div class="ct-form__foot">
+                            <span class="ct-required" data-i18n="nexo.form.requeridos">* Campos obligatorios</span>
+                            <button type="submit" form="contact-form" class="nexo__btn-submit">
+                                <i class="bi bi-send"></i> <span data-i18n="nexo.form.enviar">Enviar mensaje</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ct-side">
+                        <div class="ct-box ct-quote">
+                            <p data-i18n="nexo.quote">Construyamos algo juntos. Disfruto convertir ideas en aplicaciones web funcionales, desde el primer boceto hasta el despliegue final.</p>
+                            <i class="bi bi-quote" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="ct-box ct-status">
+                            <span class="ct-status__dot" aria-hidden="true"></span>
+                            <span>
+                                <strong data-i18n="nexo.status.titulo">Disponible para proyectos</strong>
+                                <small data-i18n="nexo.status.sub">Suelo responder en 24 horas · El Salvador (UTC-6)</small>
+                            </span>
+                        </div>
+
+                        <div class="ct-box ct-link ct-link--mail">
+                            <a class="ct-link__main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=MachiNoNezumi2026@gmail.com" target="_blank" rel="noopener">
+                                <span class="ct-ico"><i class="bi bi-envelope-fill"></i></span>
+                                <span class="ct-link__txt"><small>GMAIL</small><strong>MachiNoNezumi2026@gmail.com</strong></span>
+                            </a>
+                            <button type="button" class="ct-copy" data-copy="MachiNoNezumi2026@gmail.com">
+                                <span data-i18n="nexo.copiar">Copiar</span>
+                            </button>
+                        </div>
+
+                        <div class="ct-side__row">
+                            <a class="ct-box ct-link" href="https://github.com/DiazJaja" target="_blank" rel="noopener">
+                                <span class="ct-ico"><i class="bi bi-github"></i></span>
+                                <span class="ct-link__txt"><small>GITHUB</small><strong>DiazJaja</strong></span>
+                            </a>
+                            <a class="ct-box ct-link" href="https://linkedin.com/in/juan-carlos-díaz-quintanilla-5609b73a9/" target="_blank" rel="noopener">
+                                <span class="ct-ico"><i class="bi bi-linkedin"></i></span>
+                                <span class="ct-link__txt"><small>LINKEDIN</small><strong>Juan Carlos Díaz</strong></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER REGRESADO -->
+        <button class="footer-float-btn" aria-label="Abrir footer de contacto" data-i18n-aria="a11y.abrirFooter">
+            <i class="bi bi-chevron-up"></i>
+        </button>
+
+        <footer class="main-footer">
+            <div class="footer__bar">
+                <div class="footer__brand">
+                    <img src="assets/images/aira.jpeg" alt="" class="footer__logo">
+                    <span data-i18n="footer.contactame">Puedes contactarme</span>
+                </div>
+                <div class="footer__links">
+                    <a href="https://github.com/DiazJaja" target="_blank" rel="noopener" class="footer__link">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com/in/juan-carlos-díaz-quintanilla-5609b73a9/" target="_blank" rel="noopener" class="footer__link">
+                        <i class="bi bi-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="mailto:MachiNoNezumi2026@gmail.com" class="footer__link">
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>Email</span>
+                    </a>
+                </div>
+            </div>
+            <hr class="footer__divider">
+            <p class="footer__copy" data-i18n="footer.derechos">Derechos reservados a Juan Carlos Díaz Quintanilla</p>
+        </footer>
+    </section>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/translation.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/gestos.js"></script>
+    <script src="js/aira.js"></script>
+    <script src="js/nexo.js"></script>
+    <script src="js/certs.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

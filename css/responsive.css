@@ -1,0 +1,41 @@
+@media (max-width: 768px) {
+    .about__main {
+        padding: var(--space-md) var(--space-md) 76px;
+    }
+    
+    .nav__links {
+        gap: var(--space-sm);
+    }
+    
+    .nav__link {
+        font-size: 0.8rem;
+    }
+    
+    .transition__quote p {
+        font-size: 1.2rem;
+    }
+    
+    .footer__content {
+        padding: var(--space-md);
+    }
+    
+    .footer__links {
+        gap: var(--space-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .home__logo-container {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .home__name {
+        font-size: 1.2rem;
+    }
+    
+    .profile-card__avatar {
+        width: 120px;
+        height: 120px;
+    }
+}

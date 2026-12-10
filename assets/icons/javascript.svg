@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="JavaScript">
+  <title>JavaScript</title>
+  <rect width="120" height="120" rx="26" fill="#F7C200"/>
+  <path d="M44 14h42l20 20v76H44z" fill="#000" opacity=".14" transform="translate(5 5)"/>
+  <path d="M34 14h44l22 22v70H34z" fill="#F6F5F3"/>
+  <path d="M78 14v22h22z" fill="#D9D6D1"/>
+  <rect x="14" y="26" width="46" height="24" rx="12" fill="#C99A00"/>
+  <text x="37.0" y="43" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">JS</text>
+  <text x="67" y="76" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="34" font-weight="700" fill="#B58A00">JS</text>
+  <rect x="48" y="88" width="38" height="4" rx="2" fill="#F7C200" opacity=".75"/>
+  <rect x="48" y="97" width="38" height="4" rx="2" fill="#F7C200" opacity=".75"/>
+</svg>

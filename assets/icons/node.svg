@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Node.js">
+  <title>Node.js</title>
+  <rect width="120" height="120" rx="26" fill="#5FA04E"/>
+  <path d="M44 14h42l20 20v76H44z" fill="#000" opacity=".14" transform="translate(5 5)"/>
+  <path d="M34 14h44l22 22v70H34z" fill="#F6F5F3"/>
+  <path d="M78 14v22h22z" fill="#D9D6D1"/>
+  <rect x="14" y="26" width="66" height="24" rx="12" fill="#487D3A"/>
+  <text x="47.0" y="43" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">NODE</text>
+  <text x="67" y="78" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="46" font-weight="700" fill="#4F8C40">N</text>
+  <rect x="48" y="88" width="38" height="4" rx="2" fill="#5FA04E" opacity=".75"/>
+  <rect x="48" y="97" width="38" height="4" rx="2" fill="#5FA04E" opacity=".75"/>
+</svg>
